@@ -64,6 +64,6 @@ void LyricsFile::render(AudioFile *af){
         return;
     uint32_t currentTimeMS = (double) (af->stream.position() - af->header_size) / (af->sample_rate*2.0/1000.0);
     if(currentTimeMS >= lines[readPos].time_ms){
-        Serial.printf("%s\n", lines[readPos].text.c_str());
+        Serial.printf("%s\n", lines[readPos++].text.c_str());
     }
 }

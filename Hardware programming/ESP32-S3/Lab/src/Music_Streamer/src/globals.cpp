@@ -6,11 +6,16 @@ AppState app;
 Settings settings;
 // LiquidCrystal_I2C lcd(0x27, 20, 4);
 
-std::string MUSICS_DIRECTORY = "/SigmaDelta/Musics";
+// std::string MUSICS_DIRECTORY = "/SigmaDelta/Musics/wav";
+std::string MUSICS_DIRECTORY = "/SigmaDelta/Musics/mp3";
+// std::string MUSICS_DIRECTORY = "/SigmaDelta/Musics/mp4";
+// std::string MUSICS_DIRECTORY = "/SigmaDelta/Musics/webm";
+// std::string MUSICS_DIRECTORY = "/SigmaDelta/Musics/flac";
 std::string LYRICS_DIRECTORY = "/SigmaDelta/Lyrics";
 
 uint32_t TFT_WRITE_FREQUENCY = 40000000U;
 
+float masterGain = 0.5f;
 float bassGain = 100.0f / 100.0f;
 float midGain = 100.0f / 100.0f;
 float treGain = 100.0f / 100.0f;

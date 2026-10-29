@@ -97,9 +97,9 @@ void Reverb_Juno_release_all(ReverbState *revL, ReverbState *revR, JunoState *ju
     junoR->release();
 }
 
-void EQState::applyEQ(uint8_t *sample, ReverbState *rs, JunoState *js){
+void EQState::applyEQ(int16_t *sample, ReverbState *rs, JunoState *js){
     // Normalize
-    float s = (float)(*sample - 128);
+    float s = (float)(*sample);
 
     // low band
     low += lowCut * (s - low);
@@ -121,6 +121,8 @@ void EQState::applyEQ(uint8_t *sample, ReverbState *rs, JunoState *js){
 
     rs->applyReverb(&out);
     js->applyJuno(&out);
+    
+    out *= masterGain * masterGain * masterGain;
 
-    *sample = constrain((int)(out + 128), 0, 255);
+    *sample = constrain((int32_t)(out), -32768, 32767);
 }

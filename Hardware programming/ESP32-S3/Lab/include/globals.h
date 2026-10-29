@@ -4,6 +4,11 @@
 // #include <LiquidCrystal_I2C.h>
 #include <string>
 
+#define I2S_LRCK 7
+#define I2S_DOUT 15     // DIN for the PCM5102's perspective
+#define I2S_BCK  16
+
+
 #define LGFX_DEFINATION_WIDTH  240
 #define LGFX_DEFINATION_HEIGHT 320
 #define TFT_W 320
@@ -58,6 +63,7 @@ extern std::string LYRICS_DIRECTORY;
 
 extern uint32_t TFT_WRITE_FREQUENCY;
 
+extern float masterGain;
 extern float bassGain;
 extern float midGain;
 extern float treGain;

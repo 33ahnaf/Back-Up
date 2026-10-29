@@ -50,13 +50,13 @@ typedef struct {
 typedef struct {
     void DrawPlayer(void);
     void HandleInput(bool back);
-} AudioPlayer;
+} AudioPlayerMenu;
 
 void UpdateGUI(void);
 void OpenSongs(void);
 
 extern UIState ui;
 extern SongBrowser songBrowser;
-extern AudioPlayer audioPlayer;
+extern AudioPlayerMenu audioPlayerMenu;
 
 #endif

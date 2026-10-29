@@ -9,13 +9,13 @@
 #include "MISC.h"
 #include "GUI.h"
 
-#define xTask_AUDIO_STREAMER_STACK_SIZE_BYTES 3392
+// #define xTask_AUDIO_STREAMER_STACK_SIZE_BYTES 3392
+#define xTask_AUDIO_STREAMER_STACK_SIZE_BYTES 8192
 
 TaskHandle_t xTaskHandle_AudioStream = NULL;
 void vTask_AudioStream(void*){
     while(true){
-        // audio.update();
-        delay(500);
+        audio.update();
         taskYIELD();
     }
 }
@@ -34,17 +34,17 @@ void setup(){
     tft.fillScreen(TFT_BLACK);
 
     
-    // BaseType_t xReturned = xTaskCreate(
-    //     vTask_AudioStream,
-    //     "AudioTask",
-    //     xTask_AUDIO_STREAMER_STACK_SIZE_BYTES,
-    //     NULL,
-    //     2,
-    //     &xTaskHandle_AudioStream
-    // );
+    BaseType_t xReturned = xTaskCreate(
+        vTask_AudioStream,
+        "AudioTask",
+        xTask_AUDIO_STREAMER_STACK_SIZE_BYTES,
+        NULL,
+        2,
+        &xTaskHandle_AudioStream
+    );
 
-    // if(xReturned != pdPASS)
-    //     Serial.printf("Error: Failed to create task. [main]\n");
+    if(xReturned != pdPASS)
+        Serial.printf("Error: Failed to create task. [main]\n");
 }
 
 
@@ -53,5 +53,5 @@ void loop(){
     HandleInputs();
     delay(10);
     // lcd.backlight();
-    // xTask_printHighWaterMark(xTaskHandle_AudioStream, 1000, xTask_AUDIO_STREAMER_STACK_SIZE_BYTES);
+    xTask_printHighWaterMark(xTaskHandle_AudioStream, 10000, xTask_AUDIO_STREAMER_STACK_SIZE_BYTES);
 }

@@ -8,6 +8,9 @@ void HandleInputs(void){
     if(Serial.available()){
         char c = Serial.read();
         switch(c){
+            case '=': masterGain = masterGain >= HIGH_LIMIT ? HIGH_LIMIT : masterGain + 0.05; audio.showINFO(); break;
+            case '-': masterGain = masterGain <= LOW_LIMIT ? LOW_LIMIT : masterGain - 0.05; audio.showINFO(); break;
+
             case 'q': bassGain = bassGain >= HIGH_LIMIT ? HIGH_LIMIT : bassGain + DELTA; audio.showINFO(); break;
             case 'a': bassGain = bassGain <= LOW_LIMIT  ? LOW_LIMIT  : bassGain - DELTA; audio.showINFO(); break;
 
@@ -64,7 +67,7 @@ void HandleInputs(void){
                             switch(app.currentScreen){
                                 case SCREEN_SONG_BROWSER: songBrowser.HandleInput(0, 0, 0, 1); break;
                                 case SCREEN_MENU        : ui.HandleInput(0, 0, 0, 1);          break;
-                                case SCREEN_AUDIO_PLAYER: audioPlayer.HandleInput(1);          break;
+                                case SCREEN_AUDIO_PLAYER: audioPlayerMenu.HandleInput(1);          break;
                             } break;
                     }
                 break;

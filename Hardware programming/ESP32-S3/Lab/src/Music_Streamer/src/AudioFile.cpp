@@ -1,6 +1,6 @@
 #include "AudioFile.h"
 
-void AudioFile::init(void){
+void AudioFile::initWav(void){
     stream.seek(4);
     stream.read((uint8_t*)&file_size, 4);
     file_size+=8;

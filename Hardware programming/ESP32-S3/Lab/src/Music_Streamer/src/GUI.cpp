@@ -32,7 +32,7 @@ UIState ui = {
 };
 
 SongBrowser songBrowser;
-AudioPlayer audioPlayer;
+AudioPlayerMenu audioPlayerMenu;
 
 
 void UIState::Enter(void){
@@ -134,7 +134,7 @@ void SongBrowser::LoadSongs(const std::string path){
     while(file){
         if(!file.isDirectory())
             if(std::string(file.name()).find_last_of(".") != std::string::npos)
-                songs.push_back(std::string(file.name()).substr(0, std::string(file.name()).find_last_of(".")));
+                songs.push_back(std::string(file.name()));
         file = muDirec.openNextFile();
     }
     file.close();
@@ -202,7 +202,7 @@ void SongBrowser::DrawSongs(void){
     }
 }
 
-void AudioPlayer::DrawPlayer(void){
+void AudioPlayerMenu::DrawPlayer(void){
     tft.fillScreen(TFT_BLACK);
     tft.setTextSize(2);
     tft.setTextDatum(MC_DATUM);
@@ -213,7 +213,7 @@ void AudioPlayer::DrawPlayer(void){
     tft.drawString(app.selectedSong.c_str(), TFT_W / 2, TFT_H / 2);
 }
 
-void AudioPlayer::HandleInput(bool back){
+void AudioPlayerMenu::HandleInput(bool back){
     app.currentScreen = SCREEN_SONG_BROWSER;
     app.isPlaying = false;
     dirty = true;
@@ -234,7 +234,7 @@ void UpdateGUI(void){
                 break;
         
             case SCREEN_AUDIO_PLAYER:
-                audioPlayer.DrawPlayer();
+                audioPlayerMenu.DrawPlayer();
                 break;
         }
 

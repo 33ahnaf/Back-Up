@@ -1,8 +1,8 @@
-#ifndef _DOWNLOAD_OVER_WiFi__H
-#define _DOWNLOAD_OVER_WiFi__H
+// #ifndef _DOWNLOAD_OVER_WiFi__H
+// #define _DOWNLOAD_OVER_WiFi__H
 
-#include <string>
+// #include <string>
 
-bool downloadFile(std::string path);
+// bool downloadFile(std::string path);
 
-#endif
+// #endif

@@ -29,7 +29,7 @@ typedef struct {
     float low;
     float high;
 
-    void applyEQ(uint8_t *sample, ReverbState *rs, JunoState *js);
+    void applyEQ(int16_t *sample, ReverbState *rs, JunoState *js);
 } EQState;
 
 void Reverb_Juno_allocate_all(uint32_t sample_rate, ReverbState *revL, ReverbState *revR, JunoState *junoL, JunoState *junoR);
