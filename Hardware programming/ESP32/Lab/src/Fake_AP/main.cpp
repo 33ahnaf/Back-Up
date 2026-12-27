@@ -13,6 +13,7 @@ DNSServer dns;
 WebServer server(80);
 
 const byte DNS_PORT = 53;
+int SubmitsReceived = 0;
 
 const char PAGE[] PROGMEM = R"HTML(
 <!doctype html><html><head>
@@ -35,6 +36,16 @@ button{border:0}
 </body></html>
 )HTML";
 
+void blink_for_acknowledgement(){
+  static uint32_t previousTime = millis();
+  static bool ledState = LOW;
+  if(millis() - previousTime >= (1000/SubmitsReceived < 100 ? 100 : 1000/SubmitsReceived)){
+    ledState = !ledState;
+    digitalWrite(2, ledState);
+    previousTime = millis();
+  }
+}
+
 void handleRoot() {
   server.send(200, "text/html", PAGE);
 }
@@ -43,6 +54,7 @@ void handleSubmit() {
   if (server.hasArg("note")) {
     String v = server.arg("note");
     Serial.printf("[Portal] Received: %s\n", v.c_str());
+    SubmitsReceived++;
   }
   server.sendHeader("Location", "/");
   server.send(302);
@@ -55,6 +67,7 @@ void handleNotFound() {
 }
 
 void setup() {
+  pinMode(2, OUTPUT);
   Serial.begin(115200);
   delay(500);
 
@@ -66,6 +79,11 @@ void setup() {
 
   // Bring up open AP
   WiFi.mode(WIFI_MODE_AP);
+
+  // Maximum settings for WiFi
+  WiFi.setSleep(false); // Disable Wi-Fi sleep to prevent power scaling down
+  WiFi.setTxPower(WIFI_POWER_19_5dBm); // Set TX power to maximum (19.5 dBm)
+
   bool ok = WiFi.softAP(EVIL_SSID.c_str(), EVIL_PASS.c_str()); // open AP
   if (!ok) Serial.println("[Portal] softAP failed");
   WiFi.softAPConfig(apIP, apIP, IPAddress(255,255,255,0));
@@ -85,4 +103,6 @@ void setup() {
 void loop() {
   dns.processNextRequest();
   server.handleClient();
+  if(SubmitsReceived > 0)
+    blink_for_acknowledgement();
 }

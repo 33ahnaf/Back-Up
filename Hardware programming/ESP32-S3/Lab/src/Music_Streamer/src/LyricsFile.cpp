@@ -23,7 +23,7 @@ bool LyricsFile::load(std::string path){
     stream = SD_MMC.open(path.c_str(), "r");
     if(!stream){
         Serial.printf("INFO: Cannot open the file containing lyrics! [%s]\n", MODULE_NAME);
-        return 0;
+        return false;
     }
 
     lines.clear();
@@ -51,7 +51,7 @@ bool LyricsFile::load(std::string path){
         lines.push_back(l);
     }
     stream.close();
-    return 1;
+    return true;
 }
 
 void LyricsFile::unload(void){

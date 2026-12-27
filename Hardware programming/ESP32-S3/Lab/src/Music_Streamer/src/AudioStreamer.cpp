@@ -24,8 +24,8 @@ void AudioStreamer::load(std::string src){
     junoL.phase1 = 0.0f;
     junoL.phase2 = 3.141592f;
 
-    std::string audioPath  = MUSICS_DIRECTORY + "/" + src;
-    std::string lyricsPath =  LYRICS_DIRECTORY + "/" + src.substr(0, std::string(src).find_last_of(".")) + ".lrc";  // currently lyrics operates by defining song.mp3 and song.wav the same and turning it into song.lrc no matter the real filename
+    std::string audioPath  = MUSICS_DIRECTORY + src;
+    std::string lyricsPath =  LYRICS_DIRECTORY + src.substr(0, std::string(src).find_last_of(".")) + ".lrc";  // currently lyrics operates by defining song.mp3 and song.wav the same and turning it into song.lrc no matter the real filename
 
     audioFile.stream = SD_MMC.open(audioPath.c_str(), "r");
     isLyricsAvailable = lyricsFile.load(lyricsPath);
@@ -143,14 +143,9 @@ void AudioStreamer::update(void){
     for( outIndex = 0; outIndex < samplesRead; outIndex+=2 ){ // do i+1 instead of only i to make sure it's safe when bytesRead is odd (no need)
         left.applyEQ( &audioBuf[outIndex],   &revL, &junoL);
         right.applyEQ(&audioBuf[outIndex+1], &revR, &junoR);
-
-
-
-        // outBuf[outIndex++] = inBuf[i];
-        // outBuf[outIndex++] = inBuf[i+1];
     }
     size_t bytesToSend = outIndex * sizeof(int16_t);
-    i2s_write(I2S_NUM_0, audioBuf, bytesToSend, &bytesWritten, portMAX_DELAY); // use outIndex exclusively, as the outBuf ~becomes x2 of inBuf
+    i2s_write(I2S_NUM_0, audioBuf, bytesToSend, &bytesWritten, portMAX_DELAY);
 
     currentTime = millis();
     if(currentTime - previousTime >= 1000 && !isLyricsAvailable){
@@ -177,7 +172,7 @@ void AudioStreamer::fastForwardAudio(size_t milliseconds){
 
 void AudioStreamer::rewindAudio(size_t milliseconds){
     size_t bytesToRewind = (audioFile.sample_rate*2*milliseconds*sizeof(int16_t)) / 1000;   // divide by 1000 as it takes milliseconds input, dont divide the milliseconds by 1000.0 because floating divisions are CPU expensive
-    size_t currentPos = audioFile.stream.position();;
+    size_t currentPos = audioFile.stream.position();
 
     if(currentPos >= audioFile.header_size + bytesToRewind)
         audioFile.stream.seek(currentPos - bytesToRewind);
@@ -250,30 +245,3 @@ void AudioStreamer::i2s_attach(uint32_t buffer_size, uint32_t sample_rate){
 void AudioStreamer::i2s_detach(void){
     i2s_driver_uninstall(I2S_NUM_0);
 }
-
-
-
-/*
-    Simple audio streaming Mono/Stereo without Oversampling:
-        uint8_t buffer[BUFFER_SIZE:1024]; 
-
-        uint32_t bytesWritten = 0;
-        uint32_t bytesRead = audioFile.read(buffer, BUFFER_SIZE);
-        if(bytesRead == 0)  break;
-        i2s_write(I2S_NUM_0, buffer, bytesRead, &bytesWritten, portMAX_DELAY);
-         * Use >bytesRead< instead of direct >buffer< as the actualy bytesRead
-         * becomes less than buffer size at the very end of the file.
-        
-    Audio streaming Mono with Oversampling:
-        uint8_t inBuf[BUFFER_SIZE:1024];
-        uint8_t outBuf[BUFFER_SIZE * 2: 1024 * 2: 2048];
-
-        uint32_t outIndex = 0;
-        uint32_t bytesRead = audioFile.read(inBuf, BUFFER_SIZE);
-        if(bytesRead == 0)  break;
-        for(uint32_t i = 0; i < bytesRead; i++){
-            outBuf[outIndex++] = inBuf[i]; // original
-            outBuf[outIndex++] = inBuf[i]; // duplicate
-        }
-        i2s_write(I2S_NUM_0, outBuf, outIndex, &bytesWritten, portMAX_DELAY); // use outIndex exclusively, as the outBuf becomes x2 of inBuf
-*/

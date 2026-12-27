@@ -3,5 +3,6 @@
         "raylib.h": "c"
     },
     "livePreview.defaultPreviewPath": "/HTML/Music Streamer Uploading Website Themes/HotPink.html",
-    "C_Cpp.default.compilerPath": "/usr/bin/g++"
+    "C_Cpp.default.compilerPath": "/usr/bin/g++",
+    "cmake.sourceDirectory": "/home/ahnaf/CODER'S PARADISE/Hardware programming/ESP-IDF/Music_Streamer"
 }

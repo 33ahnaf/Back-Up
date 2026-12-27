@@ -4,6 +4,7 @@
 #include <Arduino.h>
 #include <string.h>
 #include <SD_MMC.h>
+#include "WiFi_Downloader.h"
 
 #define TFT_VISIBLE_ITEMS 12
 
@@ -20,7 +21,8 @@ MenuItem settingsMenu[] = {
 MenuItem mainMenu[] = {
     { "Songs",      NULL, 0, OpenSongs },
     { "Settings",   settingsMenu, sizeof(settingsMenu) / sizeof(settingsMenu[0]), NULL },
-    { "Search",     NULL, 0, NULL }
+    { "Search",     NULL, 0, NULL },
+    { "Download",   NULL, 0, onWiFiDownloadSelected }
 };
 
 UIState ui = {
@@ -120,6 +122,10 @@ void OpenSongs(void){
     app.currentScreen = SCREEN_SONG_BROWSER;
 }
 
+void onWiFiDownloadSelected(void){
+    downloadFile(MUSICS_DIRECTORY);
+}
+
 void SongBrowser::LoadSongs(const std::string path){
     songs.clear();
 
@@ -166,7 +172,7 @@ void SongBrowser::HandleInput(bool up, bool down, bool enter, bool back){
         scroll = selected;
     
     if(enter){
-        if(songs.empty())return;
+        if(songs.empty())   return;
         app.selectedSong = songs[selected];
         app.currentScreen = SCREEN_AUDIO_PLAYER;
         app.isPlaying = true;

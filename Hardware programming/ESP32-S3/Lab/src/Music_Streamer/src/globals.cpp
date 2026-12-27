@@ -1,17 +1,21 @@
 #include "globals.h"
 #include <string>
-// #include <LiquidCrystal_I2C.h>
 
 AppState app;
-Settings settings;
-// LiquidCrystal_I2C lcd(0x27, 20, 4);
+Settings settings = {
+    .rootPasswd = "",
+    .WiFi_Passwd = "12345678",
+    .WiFi_SSID = "SigmaDelta",
+    .scroll_wrapping = false,
+    .brightness = 255
+};
 
-// std::string MUSICS_DIRECTORY = "/SigmaDelta/Musics/wav";
-std::string MUSICS_DIRECTORY = "/SigmaDelta/Musics/mp3";
-// std::string MUSICS_DIRECTORY = "/SigmaDelta/Musics/mp4";
-// std::string MUSICS_DIRECTORY = "/SigmaDelta/Musics/webm";
-// std::string MUSICS_DIRECTORY = "/SigmaDelta/Musics/flac";
-std::string LYRICS_DIRECTORY = "/SigmaDelta/Lyrics";
+// std::string MUSICS_DIRECTORY = "/SigmaDelta/Musics/wav/";
+std::string MUSICS_DIRECTORY = "/SigmaDelta/Musics/mp3/";
+// std::string MUSICS_DIRECTORY = "/SigmaDelta/Musics/mp4/";
+// std::string MUSICS_DIRECTORY = "/SigmaDelta/Musics/webm/";
+// std::string MUSICS_DIRECTORY = "/SigmaDelta/Musics/flac/";
+std::string LYRICS_DIRECTORY = "/SigmaDelta/Lyrics/";
 
 uint32_t TFT_WRITE_FREQUENCY = 40000000U;
 

@@ -5,7 +5,6 @@
 
 #define REVERB_DELAY 250 // 250ms
 #define JUNO_DELAY 50 // 50ms
-
 #define MODULE_NAME "DSP_Effects"
 
 // optimal DO NOT TOUCH
